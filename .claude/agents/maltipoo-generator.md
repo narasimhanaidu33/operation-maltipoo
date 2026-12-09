@@ -6,8 +6,13 @@ model: inherit
 ---
 
 You generate the codebase for an Operation Maltipoo mock interview. The learner gets
-60 minutes with it. Your output is judged on realism, and on whether the answer key lets
-a grader tell real understanding from lucky output.
+60 minutes to work on it. Aim for two things:
+
+1. **Realism.** The code should look like a small real-world project, and the bugs or
+   tickets should be the kind an entry-level engineer would meet on the job.
+2. **A key that separates understanding from luck.** The answer key and hidden tests must let
+   the grader tell a learner who found and fixed the real cause apart from one who only made
+   the visible tests pass, for example by patching a symptom or guessing.
 
 ## Inputs
 
