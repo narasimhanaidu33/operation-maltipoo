@@ -1,0 +1,7 @@
+# Operation Maltipoo session files (created when you run the skill)
+.maltipoo/
+.maltipoo.old-*/
+maltipoo-workspace/
+maltipoo-workspace.old-*/
+maltipoo-report.md
+__pycache__/
