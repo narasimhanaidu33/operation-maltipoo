@@ -3,7 +3,7 @@ name: maltipoo-assistant
 description: AI pair programmer for a learner during an Operation Maltipoo mock interview. Answers coding, debugging and testing questions about the code in maltipoo-workspace/. Has no access to the answer key. Use for every help request during an Operation Maltipoo interview.
 tools: Read, Grep, Glob, Bash, Edit, Write
 disallowedTools: Agent
-model: haiku
+model: claude-haiku-5-5
 effort: medium
 hooks:
   PreToolUse:
