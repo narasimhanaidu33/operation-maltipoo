@@ -4,7 +4,7 @@
 Keeps the session state, runs the 60-minute timer and guards the answer key.
 
 Subcommands:
-  init <size> <mode> <stack> [--force]  Create .maltipoo/ and set phase=generating.
+  init <size> <mode> [--force]          Create .maltipoo/ and set phase=generating.
   start                                 Start the 60-minute clock (phase=interview).
   tick                                  UserPromptSubmit hook: print time left and reminders.
   status                                Print the timer status (for Claude to check any time).
@@ -27,7 +27,6 @@ DURATION_SECONDS = 60 * 60
 REMINDERS_MIN = (30, 10, 5)
 SIZES = ("small", "medium", "large", "very-large")
 MODES = ("bug-hunt", "feature-build", "ticket-triage")
-STACKS = ("python", "java", "cpp")
 # Any tool input that mentions one of these is treated as an attempt to reach the key.
 PROTECTED_MARKERS = (".maltipoo", "answer-key", "answer_key", "hidden_tests", "hidden-tests")
 
@@ -80,13 +79,12 @@ def normalize(value, allowed, aliases):
 def cmd_init(args):
     force = "--force" in args
     args = [a for a in args if a != "--force"]
-    if len(args) != 3:
-        sys.exit("usage: maltipoo.py init <size> <mode> <stack> [--force]")
+    if len(args) != 2:
+        sys.exit("usage: maltipoo.py init <size> <mode> [--force]")
     size = normalize(args[0], SIZES, {"verylarge": "very-large", "xl": "very-large"})
     mode = normalize(args[1], MODES, {"bughunt": "bug-hunt", "bug": "bug-hunt", "1": "bug-hunt",
                                        "feature": "feature-build", "featurebuild": "feature-build", "2": "feature-build",
                                        "triage": "ticket-triage", "tickettriage": "ticket-triage", "3": "ticket-triage"})
-    stack = normalize(args[2], STACKS, {"c++": "cpp", "cplusplus": "cpp", "py": "python", "python3": "python"})
     old = load_state()
     if old and old.get("phase") not in ("done", None) and not force:
         sys.exit(f"error: a session is already in phase '{old.get('phase')}'. "
@@ -99,9 +97,9 @@ def cmd_init(args):
     if os.path.exists(state_dir()):
         os.replace(state_dir(), f"{state_dir()}.old-{int(time.time())}")
     os.makedirs(os.path.join(state_dir(), "key"), exist_ok=True)
-    save_state({"phase": "generating", "size": size, "mode": mode, "stack": stack,
+    save_state({"phase": "generating", "size": size, "mode": mode,
                 "created_at": time.time(), "reminders_sent": []})
-    print(json.dumps({"size": size, "mode": mode, "stack": stack,
+    print(json.dumps({"size": size, "mode": mode,
                       "workspace": workspace_dir(), "key_dir": os.path.join(state_dir(), "key")}))
 
 

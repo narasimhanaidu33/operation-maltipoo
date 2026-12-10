@@ -13,8 +13,8 @@ and says how many bugs there are.
 - Bugs must be realistic entry-level-to-mid mistakes: off-by-one, wrong boundary (`<` vs `<=`),
   mutable shared state, integer division or overflow, wrong default, missing null/empty
   handling, time zone or date edge, wrong key in a map, stale cache, resource not closed,
-  incorrect error propagation, ordering assumption, iterator invalidation (C++),
-  `equals`/`hashCode` mismatch (Java), mutable default argument (Python).
+  incorrect error propagation, ordering assumption, mutable default argument, shallow vs
+  deep copy, mutating a list while iterating it, `is` vs `==`, late-binding closures.
 - At least one bug must have a tempting **symptom fix** that makes a visible test pass while
   leaving the root cause (record it as `symptom_fix_trap`).
 - At least one bug must not be caught by any visible test.
@@ -24,8 +24,7 @@ and says how many bugs there are.
 
 The codebase is unfinished. TASK.md contains tickets written like a real team's tracker:
 title, user story, acceptance criteria, out of scope, and notes. Stubs exist where features
-plug in (`raise NotImplementedError`, `throw new UnsupportedOperationException()`,
-`throw std::logic_error("not implemented")`).
+plug in (`raise NotImplementedError`).
 
 - The learner implements the tickets **and writes tests** for them.
 - Acceptance criteria must leave one or two realistic ambiguities the learner should state
@@ -77,7 +76,7 @@ The generator writes this file, adapted to the mode (one section per bug or tick
 
 ```json
 {
-  "size": "medium", "mode": "bug-hunt", "stack": "python", "domain": "library loans",
+  "size": "medium", "mode": "bug-hunt", "domain": "library loans",
   "baseline_commit": "<sha of the 'baseline' tag>",
   "build_and_test": "command that runs the visible tests",
   "hidden_test_command": "command that runs visible + hidden tests on a copy of the workspace",

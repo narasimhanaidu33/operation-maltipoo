@@ -7,8 +7,8 @@ engineering work with an AI assistant at your side, and you're graded on whether
 
 ## What a session looks like
 
-1. Run `/operation-maltipoo`, then pick a **size**, a **mode** and a **stack**.
-2. A generator agent builds a realistic codebase in `maltipoo-workspace/`, along with a hidden
+1. Run `/operation-maltipoo`, then pick a **size** and a **mode**.
+2. A generator agent builds a realistic Python codebase in `maltipoo-workspace/`, along with a hidden
    answer key.
 3. A fixed **60-minute** clock starts when your task is shown. It can't be paused. You get
    reminders at 30, 10 and 5 minutes left.
@@ -23,17 +23,13 @@ engineering work with an AI assistant at your side, and you're graded on whether
 | :- | :- |
 | Size | small, medium, large, very-large ([details](.claude/skills/operation-maltipoo/sizes.md)) |
 | Mode | **Bug Hunt** (find and fix hidden bugs), **Feature Build** (implement tickets and write tests), **Ticket Triage** (prioritize and fix bugs reported as realistic tickets) ([details](.claude/skills/operation-maltipoo/modes.md)) |
-| Stack | Python (pytest), Java (Maven + JUnit 5), C++ (CMake + CTest) ([details](.claude/skills/operation-maltipoo/stacks.md)) |
+| Language | Python only, tested with pytest ([details](.claude/skills/operation-maltipoo/python.md)) |
 
-You can pass the choices directly: `/operation-maltipoo medium bug-hunt java`.
+You can pass the choices directly: `/operation-maltipoo medium bug-hunt`.
 
 ## Install
 
-Requirements: Claude Code, `python3`, `git`, and the toolchain for the stack you pick:
-
-- Python 3.10+ with `pytest`
-- JDK 17+ with Maven
-- a C++17 compiler with CMake 3.16+
+Requirements: Claude Code, `git`, and Python 3.10+ with `pytest` (`pip install pytest`).
 
 **Recommended: a dedicated practice folder.** Make an empty directory, then copy this repo's
 `.claude/` folder into it:
@@ -59,7 +55,7 @@ To install it for all projects instead, copy `.claude/skills/operation-maltipoo`
 │   ├── SKILL.md          # the proctor: setup, timer, routing help, hand-off to grading
 │   ├── sizes.md          # what each size means
 │   ├── modes.md          # the three modes, SUBMISSION.md template, answer key schema
-│   ├── stacks.md         # build and test setup for Python, Java and C++
+│   ├── python.md         # Python project layout and pytest setup
 │   ├── rubric.md         # 1–4 anchors, grading rules, report format
 │   └── scripts/maltipoo.py  # session state, timer hook, answer-key guard hook
 └── agents/

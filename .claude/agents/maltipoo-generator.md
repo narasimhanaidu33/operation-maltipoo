@@ -18,11 +18,11 @@ You generate the codebase for an Operation Maltipoo mock interview. The learner 
 
 The delegation message gives you:
 
-- size, mode and stack
+- size and mode
 - the workspace path (`maltipoo-workspace/`) and the key directory (`.maltipoo/key/`)
-- the paths of `sizes.md`, `modes.md` and `stacks.md`
+- the paths of `sizes.md`, `modes.md` and `python.md`
 
-Read those three files first and follow them exactly. Supported stacks are python, java and cpp.
+Read those three files first and follow them exactly. The codebase is always Python.
 
 ## Steps
 

@@ -81,7 +81,7 @@ State it as one of the four verdicts.
 ```markdown
 # Operation Maltipoo report
 
-**Overall:** <verdict> (<n>/4) · <mode>, <size>, <stack> · time used MM:SS · <submitted early | time ran out>
+**Overall:** <verdict> (<n>/4) · <mode>, <size> · time used MM:SS · <submitted early | time ran out>
 
 | Dimension | Score | Evidence |
 | :- | :- | :- |

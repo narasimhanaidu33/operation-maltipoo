@@ -14,8 +14,8 @@ The delegation message gives you:
 
 - the workspace path
 - the key directory
-- the rubric path and the stacks.md path
-- size, mode and stack
+- the rubric path and the python.md path
+- size and mode
 - time used, and whether the submit was early or time ran out
 - the snapshot status
 
@@ -30,7 +30,7 @@ The delegation message gives you:
 4. **Run the tests on copies. Never modify the workspace.**
    - Run the visible tests on a temp copy of the submission.
    - Run the visible and hidden tests together on a second temp copy, overlaying
-     `hidden_tests/` as stacks.md describes.
+     `hidden_tests/` as python.md describes.
    - Record pass/fail for each hidden test.
    - Delete the copies when done.
 5. For each key item, decide whether it was fixed at the root, fixed as a symptom, not fixed,

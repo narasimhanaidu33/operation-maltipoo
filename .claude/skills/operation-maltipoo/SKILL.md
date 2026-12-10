@@ -1,8 +1,8 @@
 ---
 name: operation-maltipoo
-description: Run a timed 60-minute mock software engineering interview for entry-level big tech roles. Generates a practice codebase (Bug Hunt, Feature Build or Ticket Triage) in Python, Java or C++, gives the learner a weaker AI pair programmer, then grades the work against a hidden answer key with a hire/no-hire rubric. Use when someone wants interview practice, a coding mock interview, or to run Operation Maltipoo.
-when_to_use: "Examples: 'start a mock interview', 'practice a bug hunt in Java', 'run operation maltipoo medium feature build python'."
-argument-hint: "[size] [mode] [stack]"
+description: Run a timed 60-minute mock software engineering interview for entry-level big tech roles. Generates a Python practice codebase (Bug Hunt, Feature Build or Ticket Triage), gives the learner a weaker AI pair programmer, then grades the work against a hidden answer key with a hire/no-hire rubric. Use when someone wants interview practice, a coding mock interview, or to run Operation Maltipoo.
+when_to_use: "Examples: 'start a mock interview', 'practice a bug hunt', 'run operation maltipoo medium feature build'."
+argument-hint: "[size] [mode]"
 disable-model-invocation: true
 allowed-tools:
   - Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/maltipoo.py" *)
@@ -32,13 +32,14 @@ The helper script is `"${CLAUDE_SKILL_DIR}/scripts/maltipoo.py"`. Call it as
 
 The arguments are: $ARGUMENTS
 
-Work out three choices. Use any the arguments already give, and ask for the rest in a
+Work out two choices. Use any the arguments already give, and ask for the rest in a
 single message:
 
 - **Size:** small, medium, large or very-large. See [sizes.md](sizes.md).
 - **Mode:** bug-hunt, feature-build or ticket-triage. See [modes.md](modes.md).
-- **Stack:** python, java or cpp. These are the only supported stacks. If the learner asks
-  for another stack, say so and ask them to pick one of the three.
+
+The codebase is always Python (see [python.md](python.md)). If the learner asks for another
+language, say that only Python is supported.
 
 Before generating, tell the learner the rules in a few lines:
 
@@ -52,14 +53,14 @@ Before generating, tell the learner the rules in a few lines:
 - Opening anything in `.maltipoo/` is cheating. It holds the answer key.
 - They say "submit" when done. At 0:00 their current work is submitted automatically.
 
-Then run `init <size> <mode> <stack>`. If it reports an existing session or workspace, ask
+Then run `init <size> <mode>`. If it reports an existing session or workspace, ask
 the learner whether to discard it. Only then re-run with `--force`, which archives the old one.
 
 ## 2. Generate
 
-Delegate to the **maltipoo-generator** subagent. Pass the size, mode, stack, the workspace path
+Delegate to the **maltipoo-generator** subagent. Pass the size, mode, the workspace path
 and the key directory that `init` printed, and tell it to follow [sizes.md](sizes.md),
-[modes.md](modes.md) and [stacks.md](stacks.md), giving their absolute paths in
+[modes.md](modes.md) and [python.md](python.md), giving their absolute paths in
 `${CLAUDE_SKILL_DIR}`. Do not ask it for the answer key, and do not read anything it writes
 under `.maltipoo/`. If its report contains any bug or solution detail, do not repeat it.
 
@@ -79,7 +80,7 @@ A hook adds a `[Operation Maltipoo timer]` line to every learner message.
 
 How to handle each kind of message:
 
-- **A request for help** with code, debugging, design, tests or the stack: delegate it to
+- **A request for help** with code, debugging, design, tests or Python: delegate it to
   **maltipoo-assistant**. Pass the learner's words verbatim, plus the workspace path. Relay its
   answer without improving, correcting or adding to it, even when you can see it's wrong or
   incomplete. Weak help is part of the test.
@@ -101,8 +102,8 @@ or say how many bugs or issues remain.
    - the key directory
    - the rubric path `${CLAUDE_SKILL_DIR}/rubric.md`
    - the `stop` output (time used, early submit, snapshot)
-   - size, mode and stack
-   - `${CLAUDE_SKILL_DIR}/stacks.md`
+   - size and mode
+   - `${CLAUDE_SKILL_DIR}/python.md`
 
    Grade exactly once per attempt.
 4. Show the grader's report to the learner unchanged, and save it as `maltipoo-report.md` in the
