@@ -64,7 +64,12 @@ and the key directory that `init` printed, and tell it to follow [sizes.md](size
 `${CLAUDE_SKILL_DIR}`. Do not ask it for the answer key, and do not read anything it writes
 under `.maltipoo/`. If its report contains any bug or solution detail, do not repeat it.
 
-When it reports ready, run `start`. The clock is now running. Then show the learner:
+Start the clock only after the generator has finished and replied `READY`. If it replied
+`FAILED`, or didn't finish, don't start the clock. Tell the learner setup failed and offer to
+retry with `init ... --force`. The `start` command also refuses to run until the workspace,
+`TASK.md` and the answer key all exist.
+
+After `READY`, run `start`. The clock is now running. Then show the learner:
 
 1. The contents of `maltipoo-workspace/TASK.md`, as written.
 2. How to build and run the tests (from the workspace README).

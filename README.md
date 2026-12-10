@@ -10,8 +10,9 @@ engineering work with an AI assistant at your side, and you're graded on whether
 1. Run `/operation-maltipoo`, then pick a **size** and a **mode**.
 2. A generator agent builds a realistic Python codebase in `maltipoo-workspace/`, along with a hidden
    answer key.
-3. A fixed **60-minute** clock starts when your task is shown. It can't be paused. You get
-   reminders at 30, 10 and 5 minutes left.
+3. A fixed **60-minute** clock starts only after the generator has finished setting up the
+   codebase, at the moment your task is shown. Generation time is never counted. The clock
+   can't be paused, and you get reminders at 30, 10 and 5 minutes left.
 4. You work in your own editor and terminal. When you want AI help, you ask in the chat, and
    a deliberately **weaker assistant** (Claude Haiku, medium effort) answers. It doesn't know
    the answers, and it can be wrong.

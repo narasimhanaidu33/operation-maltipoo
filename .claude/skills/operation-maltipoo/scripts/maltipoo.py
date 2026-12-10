@@ -109,6 +109,8 @@ def cmd_start(_args):
         sys.exit("error: no session waiting to start. Run init and the generator first.")
     if not os.path.isdir(workspace_dir()):
         sys.exit("error: the workspace does not exist yet. The generator has not finished.")
+    if not os.path.isfile(os.path.join(workspace_dir(), "TASK.md")):
+        sys.exit("error: TASK.md is missing. The generator has not finished.")
     if not os.path.isfile(os.path.join(state_dir(), "key", "answer-key.json")):
         sys.exit("error: the answer key is missing. The generator has not finished.")
     now = time.time()
