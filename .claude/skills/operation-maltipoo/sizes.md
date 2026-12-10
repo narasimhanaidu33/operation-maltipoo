@@ -1,6 +1,9 @@
 # Codebase sizes
 
-Every size gets the same fixed 60 minutes. Bigger codebases test navigation and judgment
+<!-- TIMER-DISABLED: restore this sentence and delete the untimed one below it.
+Every size gets the same fixed 60 minutes.
+-->
+Every size is meant to take about an hour (there is no time limit for now). Bigger codebases test navigation and judgment
 (what to read, what to ignore) more than typing speed, so the number of tasks stays the same
 across sizes.
 
@@ -21,4 +24,4 @@ Guidance for the generator:
   Vary it between sessions.
 - Visible tests: 8–15 for small, growing to 25–40 for large. Visible tests must pass on
   correct code and must not reveal the hidden bugs by name.
-- Generating large codebases is slower and more expensive. That time is not on the clock.
+- Generating large codebases is slower and more expensive. That time is not counted in time used.
