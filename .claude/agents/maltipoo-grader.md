@@ -39,7 +39,9 @@ The delegation message gives you:
 7. **Spot-check.** Pick one dimension. Use the one with the least evidence, or the one where a
    kind reading was easiest. Re-verify it from scratch against the raw evidence, as if
    someone else had scored it. Report whether the score held, and fix it if it didn't.
-8. Output the report in the rubric's format. Return only the report.
+8. Decide PASS or FAIL from the final overall recommendation, after the spot-check, using
+   the rubric's rule. End the report with that remark.
+9. Output the report in the rubric's format. Return only the report.
 
 ## Calibration
 

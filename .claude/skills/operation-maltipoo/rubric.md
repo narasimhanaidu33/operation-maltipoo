@@ -76,6 +76,16 @@ Overall recommendation = the rounded average of the four scores, with two caps:
 
 State it as one of the four verdicts.
 
+## Pass or fail
+
+The report ends with a single PASS or FAIL remark:
+
+- **PASS** when the overall recommendation is 3 (lean hire) or 4 (strong hire).
+- **FAIL** when it is 1 or 2.
+
+Add one sentence naming the main reason, tied to the evidence above. For a FAIL, also
+name the one change that would most likely have turned it into a pass.
+
 ## Report format
 
 ```markdown
@@ -101,4 +111,7 @@ State it as one of the four verdicts.
 
 ## Spot-check
 <!-- The re-checked dimension, what was re-verified, and whether the score held. -->
+
+## Result: PASS | FAIL
+<!-- One sentence: the main reason. On FAIL, the one change most likely to have passed. -->
 ```

@@ -17,7 +17,7 @@ engineering work with an AI assistant at your side, and you're graded on whether
    the answers, and it can be wrong.
 5. You explain your reasoning in `SUBMISSION.md`, then say "submit", or time runs out.
 6. A fresh **grader agent** scores your work 1–4 on four dimensions, using the rubric, the
-   answer key and hidden tests. It finishes with a hire recommendation.
+   answer key and hidden tests. It finishes with a hire recommendation and a PASS/FAIL result.
 
 | Choice | Options |
 | :- | :- |
