@@ -25,7 +25,7 @@ import time
 
 DURATION_SECONDS = 60 * 60
 REMINDERS_MIN = (30, 10, 5)
-SIZES = ("small", "medium", "large", "very-large")
+SIZES = ("small", "medium", "large")
 MODES = ("bug-hunt", "feature-build", "ticket-triage")
 # Any tool input that mentions one of these is treated as an attempt to reach the key.
 PROTECTED_MARKERS = (".maltipoo", "answer-key", "answer_key", "hidden_tests", "hidden-tests")
@@ -81,7 +81,7 @@ def cmd_init(args):
     args = [a for a in args if a != "--force"]
     if len(args) != 2:
         sys.exit("usage: maltipoo.py init <size> <mode> [--force]")
-    size = normalize(args[0], SIZES, {"verylarge": "very-large", "xl": "very-large"})
+    size = normalize(args[0], SIZES, {"s": "small", "m": "medium", "l": "large"})
     mode = normalize(args[1], MODES, {"bughunt": "bug-hunt", "bug": "bug-hunt", "1": "bug-hunt",
                                        "feature": "feature-build", "featurebuild": "feature-build", "2": "feature-build",
                                        "triage": "ticket-triage", "tickettriage": "ticket-triage", "3": "ticket-triage"})

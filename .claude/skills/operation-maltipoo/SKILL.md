@@ -35,7 +35,7 @@ The arguments are: $ARGUMENTS
 Work out two choices. Use any the arguments already give, and ask for the rest in a
 single message:
 
-- **Size:** small, medium, large or very-large. See [sizes.md](sizes.md).
+- **Size:** small, medium or large. See [sizes.md](sizes.md).
 - **Mode:** bug-hunt, feature-build or ticket-triage. See [modes.md](modes.md).
 
 The codebase is always Python (see [python.md](python.md)). If the learner asks for another

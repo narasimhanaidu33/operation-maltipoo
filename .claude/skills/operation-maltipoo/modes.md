@@ -29,7 +29,6 @@ plug in (`raise NotImplementedError`).
 - The learner implements the tickets **and writes tests** for them.
 - Acceptance criteria must leave one or two realistic ambiguities the learner should state
   an assumption about (record them in the key as `ambiguities`).
-- Include one stretch ticket marked optional.
 - The existing code may have one mild design wrinkle the learner should work with, not
   rewrite.
 

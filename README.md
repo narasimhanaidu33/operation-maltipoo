@@ -21,7 +21,7 @@ engineering work with an AI assistant at your side, and you're graded on whether
 
 | Choice | Options |
 | :- | :- |
-| Size | small, medium, large, very-large ([details](.claude/skills/operation-maltipoo/sizes.md)) |
+| Size | small, medium, large ([details](.claude/skills/operation-maltipoo/sizes.md)) |
 | Mode | **Bug Hunt** (find and fix hidden bugs), **Feature Build** (implement tickets and write tests), **Ticket Triage** (prioritize and fix bugs reported as realistic tickets) ([details](.claude/skills/operation-maltipoo/modes.md)) |
 | Language | Python only, tested with pytest ([details](.claude/skills/operation-maltipoo/python.md)) |
 
@@ -87,7 +87,7 @@ To install it for all projects instead, copy `.claude/skills/operation-maltipoo`
   you from opening `.maltipoo/` yourself. Don't, or the score means nothing.
 - The grader only sees your code and `SUBMISSION.md`, not the conversation. Your written
   reasoning is your communication score.
-- Generating large and very-large codebases takes a while and costs more tokens. That time
+- Generating a large codebase takes a while and costs more tokens. That time
   is not on the clock.
 
 ## License
