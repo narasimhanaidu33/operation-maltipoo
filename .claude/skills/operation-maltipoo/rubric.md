@@ -91,7 +91,10 @@ name the one change that would most likely have turned it into a pass.
 ```markdown
 # Operation Maltipoo report
 
+**Overall:** <verdict> (<n>/4) · <mode>, <size> · time used MM:SS
+<!-- TIMER-DISABLED: restore this line and delete the untimed one above it.
 **Overall:** <verdict> (<n>/4) · <mode>, <size> · time used MM:SS · <submitted early | time ran out>
+-->
 
 | Dimension | Score | Evidence |
 | :- | :- | :- |

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Operation Maltipoo session helper.
 
-Keeps the session state, runs the 60-minute timer and guards the answer key.
+Keeps the session state, records time used and guards the answer key.
+
+TIMER-DISABLED: the 60-minute limit, reminders and auto-submit at 0:00 are commented out
+for now. Search this file for TIMER-DISABLED and uncomment those lines to restore them.
 
 Subcommands:
   init <size> <mode> [--force]          Create .maltipoo/ and set phase=generating.
-  start                                 Start the 60-minute clock (phase=interview).
-  tick                                  UserPromptSubmit hook: print time left and reminders.
-  status                                Print the timer status (for Claude to check any time).
-  stop [--early]                        Freeze the clock, snapshot the code, phase=grading.
+  start                                 Start the interview and record the start time (phase=interview).
+  # TIMER-DISABLED: tick                UserPromptSubmit hook: print time left and reminders.
+  status                                Print the time used (for Claude to check any time).
+  stop                                  Record time used, snapshot the code, phase=grading.
   finish                                Mark the session done after grading.
   guard [--strict]                      PreToolUse hook: deny tool calls that touch the key.
 
@@ -23,8 +26,9 @@ import subprocess
 import sys
 import time
 
-DURATION_SECONDS = 60 * 60
-REMINDERS_MIN = (30, 10, 5)
+# TIMER-DISABLED: uncomment to restore the 60-minute limit and reminders.
+# DURATION_SECONDS = 60 * 60
+# REMINDERS_MIN = (30, 10, 5)
 SIZES = ("small", "medium", "large")
 MODES = ("bug-hunt", "feature-build", "ticket-triage")
 # Any tool input that mentions one of these is treated as an attempt to reach the key.
@@ -114,47 +118,52 @@ def cmd_start(_args):
     if not os.path.isfile(os.path.join(state_dir(), "key", "answer-key.json")):
         sys.exit("error: the answer key is missing. The generator has not finished.")
     now = time.time()
-    state.update({"phase": "interview", "started_at": now, "deadline": now + DURATION_SECONDS,
-                  "reminders_sent": []})
+    # TIMER-DISABLED: restore these lines and delete the untimed ones below them.
+    # state.update({"phase": "interview", "started_at": now, "deadline": now + DURATION_SECONDS,
+    #               "reminders_sent": []})
+    # save_state(state)
+    # print(f"Clock started. 60:00 remaining. Deadline {time.strftime('%H:%M:%S', time.localtime(now + DURATION_SECONDS))} local time.")
+    state.update({"phase": "interview", "started_at": now})
     save_state(state)
-    print(f"Clock started. 60:00 remaining. Deadline {time.strftime('%H:%M:%S', time.localtime(now + DURATION_SECONDS))} local time.")
+    print("Interview started. No time limit; time used is recorded.")
 
 
-def timer_lines(state, announce):
-    """Return the timer text. With announce=True, record reminders as sent."""
-    now = time.time()
-    remaining = state["deadline"] - now
-    elapsed = now - state["started_at"]
-    lines = [f"[Operation Maltipoo timer] {fmt(remaining)} remaining, {fmt(elapsed)} elapsed of 60:00."]
-    if remaining <= 0:
-        if announce:
-            state["phase"] = "time_up"
-            save_state(state)
-        lines.append("TIME IS UP. Do not help with or accept any more changes. Tell the learner time is up, "
-                     "then immediately run the 'Time up or submit' steps from the Operation Maltipoo skill.")
-        return lines
-    due = [m for m in REMINDERS_MIN if remaining <= m * 60 and m not in state.get("reminders_sent", [])]
-    if due:
-        smallest = min(due)
-        lines.append(f"REMINDER: start your reply by telling the learner they have about {smallest} minutes left.")
-        if announce:
-            state["reminders_sent"] = sorted(set(state.get("reminders_sent", [])) | set(due), reverse=True)
-            save_state(state)
-    return lines
-
-
-def cmd_tick(_args):
-    try:
-        sys.stdin.read()
-    except OSError:
-        pass
-    state = load_state()
-    if not state or state.get("phase") not in ("interview", "time_up"):
-        return
-    if state["phase"] == "time_up":
-        print("[Operation Maltipoo timer] Time is up. Run the 'Time up or submit' steps now; do not accept more work.")
-        return
-    print("\n".join(timer_lines(state, announce=True)))
+# TIMER-DISABLED: uncomment timer_lines and cmd_tick to restore the timer.
+# def timer_lines(state, announce):
+#     """Return the timer text. With announce=True, record reminders as sent."""
+#     now = time.time()
+#     remaining = state["deadline"] - now
+#     elapsed = now - state["started_at"]
+#     lines = [f"[Operation Maltipoo timer] {fmt(remaining)} remaining, {fmt(elapsed)} elapsed of 60:00."]
+#     if remaining <= 0:
+#         if announce:
+#             state["phase"] = "time_up"
+#             save_state(state)
+#         lines.append("TIME IS UP. Do not help with or accept any more changes. Tell the learner time is up, "
+#                      "then immediately run the 'Time up or submit' steps from the Operation Maltipoo skill.")
+#         return lines
+#     due = [m for m in REMINDERS_MIN if remaining <= m * 60 and m not in state.get("reminders_sent", [])]
+#     if due:
+#         smallest = min(due)
+#         lines.append(f"REMINDER: start your reply by telling the learner they have about {smallest} minutes left.")
+#         if announce:
+#             state["reminders_sent"] = sorted(set(state.get("reminders_sent", [])) | set(due), reverse=True)
+#             save_state(state)
+#     return lines
+#
+#
+# def cmd_tick(_args):
+#     try:
+#         sys.stdin.read()
+#     except OSError:
+#         pass
+#     state = load_state()
+#     if not state or state.get("phase") not in ("interview", "time_up"):
+#         return
+#     if state["phase"] == "time_up":
+#         print("[Operation Maltipoo timer] Time is up. Run the 'Time up or submit' steps now; do not accept more work.")
+#         return
+#     print("\n".join(timer_lines(state, announce=True)))
 
 
 def cmd_status(_args):
@@ -163,11 +172,17 @@ def cmd_status(_args):
         print("No Operation Maltipoo session in this project.")
         return
     phase = state.get("phase")
-    if phase == "interview":
-        print("\n".join(timer_lines(state, announce=False)))
-    elif phase in ("grading", "done", "time_up") and "started_at" in state:
-        used = state.get("elapsed_seconds", min(time.time(), state["deadline"]) - state["started_at"])
-        print(f"Phase: {phase}. Time used: {fmt(used)} of 60:00.")
+    # TIMER-DISABLED: restore these lines and delete the untimed ones below them.
+    # if phase == "interview":
+    #     print("\n".join(timer_lines(state, announce=False)))
+    # elif phase in ("grading", "done", "time_up") and "started_at" in state:
+    #     used = state.get("elapsed_seconds", min(time.time(), state["deadline"]) - state["started_at"])
+    #     print(f"Phase: {phase}. Time used: {fmt(used)} of 60:00.")
+    # else:
+    #     print(f"Phase: {phase}.")
+    if "started_at" in state:
+        used = state.get("elapsed_seconds", time.time() - state["started_at"])
+        print(f"Phase: {phase}. Time used: {fmt(used)} (no time limit).")
     else:
         print(f"Phase: {phase}.")
 
@@ -181,9 +196,12 @@ def cmd_stop(args):
     if not state or state.get("phase") not in ("interview", "time_up"):
         sys.exit("error: no interview is running.")
     now = time.time()
-    end = min(now, state["deadline"])
-    state.update({"phase": "grading", "ended_at": end, "elapsed_seconds": end - state["started_at"],
-                  "submitted_early": "--early" in args and now < state["deadline"]})
+    # TIMER-DISABLED: restore these lines and delete the untimed ones below them.
+    # end = min(now, state["deadline"])
+    # state.update({"phase": "grading", "ended_at": end, "elapsed_seconds": end - state["started_at"],
+    #               "submitted_early": "--early" in args and now < state["deadline"]})
+    end = now
+    state.update({"phase": "grading", "ended_at": end, "elapsed_seconds": end - state["started_at"]})
     snapshot = "not taken (git unavailable or workspace is not a git repository)"
     if os.path.isdir(os.path.join(workspace_dir(), ".git")):
         git("add", "-A")
@@ -194,8 +212,10 @@ def cmd_stop(args):
             snapshot = "committed and tagged 'submission' (diff against tag 'baseline')"
     state["snapshot"] = snapshot
     save_state(state)
-    print(json.dumps({"time_used": fmt(state["elapsed_seconds"]), "submitted_early": state["submitted_early"],
-                      "snapshot": snapshot}))
+    # TIMER-DISABLED: restore this print and delete the untimed one below it.
+    # print(json.dumps({"time_used": fmt(state["elapsed_seconds"]), "submitted_early": state["submitted_early"],
+    #                   "snapshot": snapshot}))
+    print(json.dumps({"time_used": fmt(state["elapsed_seconds"]), "snapshot": snapshot}))
 
 
 def cmd_finish(_args):
@@ -241,7 +261,10 @@ def cmd_guard(args):
         deny("Operation Maltipoo: the answer key is sealed until the interview is over and grading starts.")
 
 
-COMMANDS = {"init": cmd_init, "start": cmd_start, "tick": cmd_tick, "status": cmd_status,
+# TIMER-DISABLED: restore this mapping (it adds "tick") and delete the one below it.
+# COMMANDS = {"init": cmd_init, "start": cmd_start, "tick": cmd_tick, "status": cmd_status,
+#             "stop": cmd_stop, "finish": cmd_finish, "guard": cmd_guard}
+COMMANDS = {"init": cmd_init, "start": cmd_start, "status": cmd_status,
             "stop": cmd_stop, "finish": cmd_finish, "guard": cmd_guard}
 
 if __name__ == "__main__":

@@ -2,11 +2,15 @@
 name: maltipoo-generator
 description: Builds the practice codebase and the sealed answer key for an Operation Maltipoo mock interview. Use only when the operation-maltipoo skill asks for it.
 tools: Read, Write, Edit, Bash, Glob, Grep
-model: inherit
+model: claude-sonnet-5-5
 ---
 
+<!-- TIMER-DISABLED: restore this paragraph opening and delete the untimed one below it.
 You generate the codebase for an Operation Maltipoo mock interview. The learner gets
 60 minutes to work on it. Aim for two things:
+-->
+You generate the codebase for an Operation Maltipoo mock interview. Size it so an
+entry-level engineer could finish in about an hour, but there is no time limit. Aim for two things:
 
 1. **Realism.** The code should look like a small real-world project, and the bugs or
    tickets should be the kind an entry-level engineer would meet on the job.
@@ -46,7 +50,10 @@ Read those three files first and follow them exactly. The codebase is always Pyt
 5. **Write the learner-facing files** in the workspace:
    - `README.md`: what the system does, how to build and run tests, and a short layout map.
    - `TASK.md`: the brief as described in modes.md for this mode. It must not mention
-     locations, causes or hints. Start it with "Time limit: 60 minutes".
+     locations, causes or hints. Don't state a time limit.
+     <!-- TIMER-DISABLED: restore this instruction and delete "Don't state a time limit." above.
+     Start it with "Time limit: 60 minutes".
+     -->
    - `SUBMISSION.md`: the template from modes.md, with one section per bug or ticket.
 6. **Write the key** to the key directory only:
    - `answer-key.json` (schema in modes.md)
